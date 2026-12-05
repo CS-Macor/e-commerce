@@ -1,4 +1,4 @@
-# Project title: e-commerce (Topic A)
+# Project title: e-commerce, KHOV KHUNLY (Topic A)
 
 - e-commerce plateform for managing and selling the products online.
 
