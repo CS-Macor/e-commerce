@@ -67,10 +67,11 @@
 
 # Demo accounts
 
-| Role     | Email                | Password    |
-| -------- | -------------------- | ----------- |
-| Admin    | admin@example.com    | admin123    |
-| Customer | customer@example.com | customer123 |
+| Role     | Email              | Password  |
+| -------- | ------------------ | --------- |
+| Admin    | admin@gmail.com    | admin123  |
+| Customer | client_1@gmail.com | client123 |
+| Customer | client_2@gmail.com | client123 |
 
 # How to run the tests
 
