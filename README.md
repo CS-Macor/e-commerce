@@ -43,7 +43,7 @@
 
 4. **Create the MySQL database and import the schema.**
 
-    ```DB_name: ecommerce_db
+    name: ecommerce_db
 
     ```
 
