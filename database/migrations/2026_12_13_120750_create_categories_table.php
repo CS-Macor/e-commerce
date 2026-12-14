@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->string('category', 255)->unique();
             $table->text('description')->nullable();
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

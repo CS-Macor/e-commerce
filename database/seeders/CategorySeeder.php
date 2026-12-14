@@ -13,6 +13,34 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        Category::factory(10)->create();
+        $categories = [
+            [
+                'category' => 'Electronics',
+                'description' => 'Electronic devices and accessories.',
+            ],
+            [
+                'category' => 'Clothing',
+                'description' => 'Men, women and children clothing.',
+            ],
+            [
+                'category' => 'Furniture',
+                'description' => 'Home and office furniture.',
+            ],
+            [
+                'category' => 'Books',
+                'description' => 'Books and educational materials.',
+            ],
+            [
+                'category' => 'Sports',
+                'description' => 'Sports equipment and accessories.',
+            ],
+        ];
+
+        foreach ($categories as $category) {
+            Category::firstOrCreate(
+                ['category' => $category['category']],
+                ['description' => $category['description']]
+            );
+        }
     }
 }

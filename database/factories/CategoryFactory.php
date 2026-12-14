@@ -20,6 +20,7 @@ class CategoryFactory extends Factory
         return [
             'category' => $this->faker->unique()->word(),
             'description' => $this->faker->sentence(),
+            'status' => $this->faker->boolean(),
         ];
     }
 }
