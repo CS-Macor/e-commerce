@@ -19,45 +19,51 @@
 - HTML / CSS / Javascript
 - AJAX
 - Composer version 2.11.3 (for PHP dependencies)
-- Boostrap 6 (for responsive design)
+- Boostrap 5.3 (for responsive design)
 
 # Step-by-step setup
 
-1. **Clone the repository.** Replace `<repository-url>` with the repository's clone URL:
+1.  **Clone the repository.** Replace `<repository-url>` with the repository's clone URL:
 
     ```bash
     git clone https://github.com/CS-Macor/e-commerce
     ```
 
-2. **Navigate to the project directory:**
+2.  **Navigate to the project directory:**
 
     ```bash
     cd e-commerce
     ```
 
-3. **Install PHP dependencies using Composer:**
+3.  **Install PHP dependencies using Composer:**
 
     ```bash
     composer install
     ```
 
-4. **Create the MySQL database and import the schema.**
+4.  **Create the MySQL database and import the schema.**
 
     name: ecommerce_db
 
     ```
 
-5. **Configure the database connection.**
-    - Open the `.env` file in the project root.
-    - Update the following lines with your database credentials:
-
-    ```env
-    DB_CONNECTION=mysql
-    DB_HOST=
 
     ```
 
-6. **Start the PHP development server:**
+5.  **Configure the database connection.** - Open the `.env` file in the project root. - Update the following lines with your database credentials:
+
+        ```env
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=ecommerce_db
+    DB_USERNAME=root
+    DB_PASSWORD=root
+
+        ```
+
+6.  **Start the PHP development server:**
 
     ```bash
     php artisan serve
