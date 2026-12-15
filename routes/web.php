@@ -4,19 +4,18 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/ ', function () {
-//     return view('welcome');
-
-// });
-
-// Homepage
-Route::get('/', function () {
-    return view('categories.index');
+Route::get('/ ', function () {
+    return view('welcome');
 });
 
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
+// Homepage
+// Route::get('/', function () {
+//     return view('categories.index');
+// });
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 // Category CRUD routes
 Route::resource('categories', CategoryController::class)
