@@ -13,9 +13,14 @@ Route::get('/ ', function () {
 //     return view('categories.index');
 // });
 
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
+
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route('categories.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
 
 // Category CRUD routes
 Route::resource('categories', CategoryController::class)
