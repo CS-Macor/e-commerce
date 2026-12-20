@@ -4,37 +4,22 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/ ', function () {
-    return view('welcome');
-});
-
 // Homepage
-// Route::get('/', function () {
-//     return view('categories.index');
-// });
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
 
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
+// Dashboard
 Route::get('/dashboard', function () {
     return redirect()->route('categories.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-
-// Category CRUD routes
+// Category CRUD
 Route::resource('categories', CategoryController::class)
     ->middleware(['auth', 'verified'])
     ->except(['show']);
 
-// Route::middleware('auth')->group(function () {
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-// });
-
-
-// Profile routes
+// Profile
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -46,6 +31,5 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
-// Route::resource('categories', \App\Http\Controllers\CategoryController::class);
-
+// Authentication
 require __DIR__ . '/auth.php';

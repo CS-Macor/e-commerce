@@ -15,100 +15,121 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Category Management</h1>
 
+            {{-- @if(auth()->user()->isAdmin())
+            <a href="{{ route('categories.create') }}" class="btn btn-primary btn-lg">
+                + Add Category
+            </a>
+            @endif --}}
+
+
             <a href="{{ route('categories.create') }}" class="btn btn-primary btn-lg">
                 + Add Category
             </a>
         </div>
+    </div>
 
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                {{ session('success') }}
+    {{-- show the user's email, role ID, role name, and whether they are an admin or not. --}}
+    <div class="alert alert-info">
+        Email: {{ auth()->user()->email }} <br>
+        Role ID: {{ auth()->user()->role_id }} <br>
+        Role Name: {{ auth()->user()->role?->role ?? 'No role assigned' }} <br>
+        Is Admin: {{ auth()->user()->isAdmin() ? 'YES' : 'NO' }}
+    </div>
+    {{-- end comment for above block code --}}
 
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                </button>
-            </div>
-        @endif
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
 
-        @if($errors->any())
-            <div class="alert alert-danger">
-                <strong>Please correct the following errors:</strong>
+    <div class="card shadow-sm">
+        <div class="card-body">
 
-                <ul class="mb-0">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
 
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hover align-middle">
-                        <thead class="table-dark">
+                    {{-- <thead class="table-dark">
+                        <tr>
+                            <th>No.</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+
+                            @if(auth()->user()->isAdmin())
+                            <th>Actions</th>
+                            @endif
+                        </tr>
+                    </thead> --}}
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No.</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($categories as $category)
                             <tr>
-                                <th>No.</th>
-                                <th>Category Name</th>
-                                <th>Description</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <td>{{ $categories->firstItem() + $loop->index }}</td>
+
+                                <td>{{ $category->category }}</td>
+
+                                <td>{{ $category->description }}</td>
+
+                                <td>
+                                    @if($category->status)
+                                        <span class="badge bg-success">Active</span>
+                                    @else
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    @endif
+                                </td>
+
+                                <td>
+                                    <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Are you sure you want to delete this category?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
                             </tr>
-                        </thead>
 
-                        <tbody>
-                            @forelse($categories as $category)
-                                <tr>
-                                    <td>{{ $categories->firstItem() + $loop->index }}</td>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    No categories found.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
 
-                                    <td>{{ $category->category }}</td>
-
-                                    <td>{{ $category->description }}</td>
-
-                                    <td>
-                                        @if($category->status)
-                                            <span class="badge bg-success">Active</span>
-                                        @else
-                                            <span class="badge bg-secondary">Inactive</span>
-                                        @endif
-                                    </td>
-
-
-                                    <td>
-                                        <a href="{{ route('categories.edit', $category->id) }}"
-                                            class="btn btn-warning btn-sm">
-                                            Edit
-                                        </a>
-
-                                        <form action="{{ route('categories.destroy', $category->id) }}" method="POST"
-                                            class="d-inline"
-                                            onsubmit="return confirm('Are you sure you want to delete this category?')">
-
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" class="btn btn-danger btn-sm">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4" class="text-center">
-                                        No categories found.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                {{ $categories->links() }}
+                </table>
             </div>
+
+            {{ $categories->links() }}
+
         </div>
     </div>
 
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 
 </html>
