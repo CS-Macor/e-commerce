@@ -16,14 +16,14 @@ class CategoryController extends Controller
 
     public function create()
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403, 'This operation is not allowed for non-admin users.');
 
         return view('categories.create');
     }
 
     public function store(Request $request)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403, 'This operation is not allowed for non-admin users.');
 
         $validated = $request->validate([
             'category' => 'required|string|max:100|unique:categories,category',
@@ -39,14 +39,14 @@ class CategoryController extends Controller
 
     public function edit(Category $category)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403, 'This operation is not allowed for non-admin users.');
 
         return view('categories.edit', compact('category'));
     }
 
     public function update(Request $request, Category $category)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403, 'This operation is not allowed for non-admin users.');
 
         $validated = $request->validate([
             'category' => 'required|string|max:100|unique:categories,category,' . $category->id,
@@ -62,7 +62,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isAdmin(), 403, 'This operation is not allowed for non-admin users.');
 
         $category->delete();
 

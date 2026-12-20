@@ -73,11 +73,11 @@
 
 # Demo accounts
 
-| Role     | Email              | Password  |
+| Is Admin | Email              | Password  |
 | -------- | ------------------ | --------- |
-| Admin    | admin@gmail.com    | admin123  |
-| Customer | client_1@gmail.com | client123 |
-| Customer | client_2@gmail.com | client123 |
+| YES      | admin@gmail.com    | admin123  |
+| NO       | client_1@gmail.com | client123 |
+| NO       | client_2@gmail.com | client123 |
 
 # How to run the tests
 

@@ -101,6 +101,10 @@
                     <a href="{{ route('register') }}" class="btn btn-outline-primary btn-lg px-5">
                         Register
                     </a>
+
+                    <a href="{{ route('dashboard') }}" class="btn btn-success btn-lg">
+                        Go to Dashboard
+                    </a>
                 </div>
             @endguest
         </div>

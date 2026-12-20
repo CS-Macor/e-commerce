@@ -4,14 +4,14 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
-// Homepage
+// Welcome page
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Dashboard
+// Main Dashboard
 Route::get('/dashboard', function () {
-    return redirect()->route('categories.index');
+    return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Category CRUD
