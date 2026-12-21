@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +16,10 @@ Route::get('/dashboard', function () {
 
 // Category CRUD
 Route::resource('categories', CategoryController::class)
+    ->middleware(['auth', 'verified'])
+    ->except(['show']);
+
+Route::resource('products', ProductController::class)
     ->middleware(['auth', 'verified'])
     ->except(['show']);
 
