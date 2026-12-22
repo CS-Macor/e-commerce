@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
@@ -23,7 +24,7 @@ Route::resource('products', ProductController::class)
     ->middleware(['auth', 'verified'])
     ->except(['show']);
 
-// Profile
+// ProfileController
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -33,6 +34,24 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
+});
+
+// CartController
+Route::middleware(['auth', 'verified'])->group(function () {
+
+    // Shopping Cart
+    Route::get('/cart', [CartController::class, 'index'])
+        ->name('cart.index');
+
+    Route::post('/cart', [CartController::class, 'store'])
+        ->name('cart.store');
+
+    Route::patch('/cart/{cartItem}', [CartController::class, 'update'])
+        ->name('cart.update');
+
+    Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])
+        ->name('cart.destroy');
+
 });
 
 // Authentication
