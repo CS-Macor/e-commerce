@@ -1,4 +1,8 @@
 <?php
+use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\MyOrderController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -52,6 +56,36 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/cart/{cartItem}', [CartController::class, 'destroy'])
         ->name('cart.destroy');
 
+    // CheckoutController
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+    // OrderController
+    Route::get('/orders/{order}', [OrderController::class, 'show'])
+        ->name('orders.show');
+
+    // MyOrderController
+    Route::get('/my-orders', [MyOrderController::class, 'index'])
+        ->name('my-orders.index');
+
+    // Admin Order Management
+    Route::prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+
+            Route::get('/orders', [AdminOrderController::class, 'index'])
+                ->name('orders.index');
+
+            Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+                ->name('orders.show');
+
+            Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])
+                ->name('orders.update');
+
+        });
 });
 
 // Authentication

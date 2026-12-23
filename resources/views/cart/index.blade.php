@@ -137,10 +137,14 @@
                     Continue Shopping
                 </a>
 
-                <button type="button" class="btn btn-success" disabled title="Checkout will be implemented in the next stage">
+                {{-- <button type="button" class="btn btn-success" disabled
+                    title="Checkout will be implemented in the next stage">
                     Proceed to Checkout
-                </button>
+                </button> --}}
 
+                <a href="{{ route('checkout.index') }}" class="btn btn-success">
+                    Proceed to Checkout
+                </a>
             </div>
 
         @endif
